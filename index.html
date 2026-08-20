@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sweet Crumbs | Premium Cake Shop</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+    --cream:#fffaf5;
+    --white:#ffffff;
+    --brown:#5a3427;
+    --brown-dark:#351d16;
+    --pink:#d9899b;
+    --pink-light:#f7dce2;
+    --gold:#c99652;
+    --text:#3d2a24;
+    --muted:#806e67;
+    --shadow:0 15px 40px rgba(72,42,31,.10);
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    font-family:"DM Sans",sans-serif;
+    background:var(--cream);
+    color:var(--text);
+    line-height:1.6;
+}
+
+a{
+    text-decoration:none;
+    color:inherit;
+}
+
+img{
+    width:100%;
+    display:block;
+}
+
+.container{
+    width:min(1180px,92%);
+    margin:auto;
+}
+
+/* NAVBAR */
+
+header{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    z-index:1000;
+    background:rgba(255,250,245,.94);
+    backdrop-filter:blur(15px);
+    border-bottom:1px solid rgba(90,52,39,.08);
+}
+
+.navbar{
+    height:76px;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.logo{
+    font-family:"Playfair Display",serif;
+    font-size:27px;
+    font-weight:700;
+    color:var(--brown);
+}
+
+.logo span{
+    color:var(--pink);
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:32px;
+    list-style:none;
+}
+
+.nav-links a{
+    font-size:14px;
+    font-weight:600;
+    color:var(--brown);
+    transition:.3s;
+}
+
+.nav-links a:hover{
+    color:var(--pink);
+}
+
+.nav-btn{
+    background:var(--brown);
+    color:white!important;
+    padding:11px 19px;
+    border-radius:30px;
+}
+
+.menu-btn{
+    display:none;
+    border:0;
+    background:none;
+    font-size:27px;
+    cursor:pointer;
+    color:var(--brown);
+}
+
+/* HERO */
+
+.hero{
+    min-height:100vh;
+    padding-top:76px;
+    display:flex;
+    align-items:center;
+    position:relative;
+    overflow:hidden;
+}
+
+.hero::before{
+    content:"";
+    position:absolute;
+    width:480px;
+    height:480px;
+    background:var(--pink-light);
+    border-radius:50%;
+    right:-160px;
+    top:100px;
+    opacity:.55;
+}
+
+.hero-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    align-items:center;
+    gap:70px;
+    position:relative;
+    z-index:2;
+}
+
+.eyebrow{
+    color:var(--pink);
+    font-size:13px;
+    text-transform:uppercase;
+    letter-spacing:3px;
+    font-weight:700;
+    margin-bottom:18px;
+}
+
+.hero h1{
+    font-family:"Playfair Display",serif;
+    font-size:clamp(48px,6vw,78px);
+    line-height:1.04;
+    color:var(--brown-dark);
+    margin-bottom:22px;
+}
+
+.hero h1 span{
+    color:var(--pink);
+}
+
+.hero p{
+    color:var(--muted);
+    max-width:520px;
+    font-size:17px;
+    margin-bottom:30px;
+}
+
+.hero-buttons{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+}
+
+.btn{
+    padding:14px 25px;
+    border-radius:30px;
+    font-weight:700;
+    font-size:14px;
+    transition:.3s;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.btn-primary{
+    background:var(--brown);
+    color:white;
+    box-shadow:0 10px 25px rgba(90,52,39,.20);
+}
+
+.btn-primary:hover{
+    transform:translateY(-3px);
+    background:var(--brown-dark);
+}
+
+.btn-outline{
+    border:1px solid #d7c2b9;
+    color:var(--brown);
+    background:white;
+}
+
+.btn-outline:hover{
+    transform:translateY(-3px);
+    border-color:var(--pink);
+}
+
+.hero-image{
+    position:relative;
+}
+
+.hero-image img{
+    height:570px;
+    object-fit:cover;
+    border-radius:190px 190px 25px 25px;
+    box-shadow:var(--shadow);
+}
+
+.hero-badge{
+    position:absolute;
+    left:-35px;
+    bottom:35px;
+    width:125px;
+    height:125px;
+    border-radius:50%;
+    background:white;
+    box-shadow:var(--shadow);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-family:"Playfair Display",serif;
+    color:var(--brown);
+    font-size:15px;
+    transform:rotate(-8deg);
+}
+
+/* SECTION */
+
+section{
+    padding:100px 0;
+}
+
+.section-heading{
+    text-align:center;
+    margin-bottom:48px;
+}
+
+.section-heading .eyebrow{
+    margin-bottom:8px;
+}
+
+.section-heading h2{
+    font-family:"Playfair Display",serif;
+    color:var(--brown-dark);
+    font-size:42px;
+    line-height:1.2;
+}
+
+.section-heading p{
+    color:var(--muted);
+    max-width:600px;
+    margin:12px auto 0;
+}
+
+/* CATEGORIES */
+
+.categories{
+    background:white;
+}
+
+.category-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:22px;
+}
+
+.category{
+    background:var(--cream);
+    border-radius:20px;
+    padding:28px 20px;
+    text-align:center;
+    transition:.3s;
+    border:1px solid #f1e5df;
+}
+
+.category:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow);
+}
+
+.category-icon{
+    width:72px;
+    height:72px;
+    margin:0 auto 15px;
+    border-radius:50%;
+    background:var(--pink-light);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:32px;
+}
+
+.category h3{
+    font-family:"Playfair Display",serif;
+    color:var(--brown);
+    font-size:21px;
+}
+
+/* PRODUCTS */
+
+.product-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:25px;
+}
+
+.product{
+    background:white;
+    border-radius:22px;
+    overflow:hidden;
+    box-shadow:0 8px 25px rgba(70,40,30,.06);
+    transition:.35s;
+}
+
+.product:hover{
+    transform:translateY(-8px);
+    box-shadow:var(--shadow);
+}
+
+.product-image{
+    position:relative;
+    height:280px;
+    overflow:hidden;
+}
+
+.product-image img{
+    height:100%;
+    object-fit:cover;
+    transition:.5s;
+}
+
+.product:hover .product-image img{
+    transform:scale(1.05);
+}
+
+.tag{
+    position:absolute;
+    top:15px;
+    left:15px;
+    background:white;
+    color:var(--pink);
+    padding:6px 12px;
+    border-radius:20px;
+    font-size:11px;
+    font-weight:800;
+    text-transform:uppercase;
+}
+
+.product-info{
+    padding:22px;
+}
+
+.product-info h3{
+    font-family:"Playfair Display",serif;
+    font-size:23px;
+    color:var(--brown);
+    margin-bottom:5px;
+}
+
+.product-info p{
+    font-size:13px;
+    color:var(--muted);
+    margin-bottom:14px;
+}
+
+.product-bottom{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.price{
+    font-size:19px;
+    font-weight:800;
+    color:var(--brown-dark);
+}
+
+.add-btn{
+    width:40px;
+    height:40px;
+    border:0;
+    border-radius:50%;
+    background:var(--brown);
+    color:white;
+    font-size:20px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.add-btn:hover{
+    background:var(--pink);
+    transform:rotate(90deg);
+}
+
+/* OFFER */
+
+.offer{
+    background:var(--brown);
+    color:white;
+    overflow:hidden;
+}
+
+.offer-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    align-items:center;
+    gap:50px;
+}
+
+.offer .eyebrow{
+    color:#f4c5ce;
+}
+
+.offer h2{
+    font-family:"Playfair Display",serif;
+    font-size:48px;
+    line-height:1.15;
+    margin-bottom:18px;
+}
+
+.offer p{
+    color:#dfcbc3;
+    margin-bottom:25px;
+    max-width:520px;
+}
+
+.offer .btn{
+    background:white;
+    color:var(--brown);
+}
+
+.offer-image img{
+    height:350px;
+    object-fit:cover;
+    border-radius:25px;
+}
+
+/* ABOUT */
+
+.about{
+    background:white;
+}
+
+.about-grid{
+    display:grid;
+    grid-template-columns:.9fr 1.1fr;
+    gap:70px;
+    align-items:center;
+}
+
+.about-image img{
+    height:500px;
+    object-fit:cover;
+    border-radius:25px;
+}
+
+.about-content h2{
+    font-family:"Playfair Display",serif;
+    font-size:46px;
+    line-height:1.15;
+    color:var(--brown-dark);
+    margin-bottom:20px;
+}
+
+.about-content p{
+    color:var(--muted);
+    margin-bottom:20px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:15px;
+    margin-top:25px;
+}
+
+.feature{
+    display:flex;
+    gap:12px;
+    align-items:center;
+    font-weight:700;
+    color:var(--brown);
+}
+
+.feature-icon{
+    width:38px;
+    height:38px;
+    background:var(--pink-light);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{
+    background:var(--cream);
+}
+
+.review-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:24px;
+}
+
+.review{
+    background:white;
+    padding:28px;
+    border-radius:20px;
+    box-shadow:0 8px 25px rgba(70,40,30,.05);
+}
+
+.stars{
+    color:var(--gold);
+    letter-spacing:3px;
+    margin-bottom:14px;
+}
+
+.review p{
+    color:var(--muted);
+    font-size:14px;
+    margin-bottom:20px;
+}
+
+.reviewer{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.avatar{
+    width:45px;
+    height:45px;
+    border-radius:50%;
+    background:var(--pink-light);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+.reviewer strong{
+    color:var(--brown);
+    display:block;
+}
+
+.reviewer small{
+    color:var(--muted);
+}
+
+/* CONTACT */
+
+.contact{
+    background:white;
+}
+
+.contact-box{
+    background:var(--pink-light);
+    border-radius:30px;
+    padding:55px;
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:50px;
+}
+
+.contact-box h2{
+    font-family:"Playfair Display",serif;
+    color:var(--brown-dark);
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.contact-box p{
+    color:var(--muted);
+}
+
+.contact-details{
+    margin-top:25px;
+    display:grid;
+    gap:14px;
+}
+
+.contact-item{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    color:var(--brown);
+    font-weight:600;
+}
+
+.contact-icon{
+    width:40px;
+    height:40px;
+    background:white;
+    border-radius:50%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+form{
+    display:grid;
+    gap:13px;
+}
+
+input,textarea,select{
+    width:100%;
+    border:1px solid rgba(90,52,39,.12);
+    padding:14px 16px;
+    border-radius:12px;
+    outline:none;
+    font-family:inherit;
+    background:white;
+}
+
+textarea{
+    height:110px;
+    resize:none;
+}
+
+input:focus,textarea:focus,select:focus{
+    border-color:var(--pink);
+}
+
+/* FOOTER */
+
+footer{
+    background:var(--brown-dark);
+    color:white;
+    padding:55px 0 25px;
+}
+
+.footer-grid{
+    display:grid;
+    grid-template-columns:1.5fr 1fr 1fr 1fr;
+    gap:45px;
+}
+
+.footer-logo{
+    font-family:"Playfair Display",serif;
+    font-size:28px;
+    margin-bottom:12px;
+}
+
+.footer-logo span{
+    color:var(--pink);
+}
+
+footer p{
+    color:#bca9a2;
+    font-size:14px;
+}
+
+footer h4{
+    margin-bottom:15px;
+}
+
+.footer-links{
+    display:grid;
+    gap:9px;
+}
+
+.footer-links a{
+    color:#cdbcb6;
+    font-size:14px;
+    transition:.3s;
+}
+
+.footer-links a:hover{
+    color:white;
+}
+
+.copyright{
+    border-top:1px solid rgba(255,255,255,.1);
+    margin-top:40px;
+    padding-top:20px;
+    text-align:center;
+    color:#a9928a;
+    font-size:13px;
+}
+
+/* CART */
+
+.cart{
+    position:fixed;
+    right:25px;
+    bottom:25px;
+    width:55px;
+    height:55px;
+    border-radius:50%;
+    background:var(--pink);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:22px;
+    box-shadow:0 10px 30px rgba(217,137,155,.35);
+    z-index:900;
+}
+
+.cart-count{
+    position:absolute;
+    top:-3px;
+    right:-3px;
+    width:20px;
+    height:20px;
+    background:var(--brown);
+    border-radius:50%;
+    font-size:11px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .nav-links{
+        position:absolute;
+        top:76px;
+        left:0;
+        width:100%;
+        background:white;
+        flex-direction:column;
+        padding:25px;
+        gap:20px;
+        transform:translateY(-130%);
+        transition:.3s;
+        box-shadow:0 10px 20px rgba(0,0,0,.05);
+    }
+
+    .nav-links.active{
+        transform:translateY(0);
+    }
+
+    .menu-btn{
+        display:block;
+    }
+
+    .hero-grid,
+    .offer-grid,
+    .about-grid,
+    .contact-box{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        padding-top:120px;
+        padding-bottom:70px;
+    }
+
+    .hero-image{
+        max-width:600px;
+        margin:auto;
+    }
+
+    .hero-image img{
+        height:470px;
+    }
+
+    .category-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .product-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .review-grid{
+        grid-template-columns:1fr;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr 1fr;
+    }
+}
+
+@media(max-width:600px){
+
+    section{
+        padding:75px 0;
+    }
+
+    .hero h1{
+        font-size:48px;
+    }
+
+    .hero p{
+        font-size:15px;
+    }
+
+    .hero-image img{
+        height:400px;
+        border-radius:130px 130px 20px 20px;
+    }
+
+    .hero-badge{
+        left:10px;
+        bottom:20px;
+        width:100px;
+        height:100px;
+        font-size:12px;
+    }
+
+    .section-heading h2,
+    .about-content h2,
+    .contact-box h2{
+        font-size:35px;
+    }
+
+    .category-grid,
+    .product-grid{
+        grid-template-columns:1fr;
+    }
+
+    .offer h2{
+        font-size:38px;
+    }
+
+    .about-image img{
+        height:400px;
+    }
+
+    .features{
+        grid-template-columns:1fr;
+    }
+
+    .contact-box{
+        padding:30px 22px;
+    }
+
+    .footer-grid{
+        grid-template-columns:1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<nav class="navbar container">
+
+    <a href="#" class="logo">Sweet<span>Crumbs</span></a>
+
+    <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#cakes">Cakes</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#reviews">Reviews</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#cakes" class="nav-btn">Order Cake</a></li>
+    </ul>
+
+    <button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+</nav>
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+
+<div class="container hero-grid">
+
+    <div class="hero-content">
+
+        <div class="eyebrow">Handcrafted with love</div>
+
+        <h1>
+            Cakes made for
+            <span>sweet moments.</span>
+        </h1>
+
+        <p>
+            Freshly baked cakes, handcrafted desserts and delicious
+            treats made with premium ingredients for every celebration.
+        </p>
+
+        <div class="hero-buttons">
+            <a href="#cakes" class="btn btn-primary">Explore Cakes →</a>
+            <a href="#contact" class="btn btn-outline">Custom Order</a>
+        </div>
+
+    </div>
+
+    <div class="hero-image">
+
+        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=900&q=85">
+
+        <div class="hero-badge">
+            Fresh<br>
+            Every<br>
+            Day
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- CATEGORIES -->
+
+<section class="categories">
+
+<div class="container">
+
+<div class="section-heading">
+    <div class="eyebrow">What we bake</div>
+    <h2>Something sweet for everyone</h2>
+    <p>Choose from our delicious selection of handcrafted bakery favorites.</p>
+</div>
+
+<div class="category-grid">
+
+    <div class="category">
+        <div class="category-icon">🎂</div>
+        <h3>Birthday Cakes</h3>
+    </div>
+
+    <div class="category">
+        <div class="category-icon">🍫</div>
+        <h3>Chocolate Cakes</h3>
+    </div>
+
+    <div class="category">
+        <div class="category-icon">🧁</div>
+        <h3>Cupcakes</h3>
+    </div>
+
+    <div class="category">
+        <div class="category-icon">🍓</div>
+        <h3>Fruit Cakes</h3>
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- PRODUCTS -->
+
+<section id="cakes">
+
+<div class="container">
+
+<div class="section-heading">
+    <div class="eyebrow">Customer favorites</div>
+    <h2>Our signature cakes</h2>
+    <p>Beautifully designed and irresistibly delicious.</p>
+</div>
+
+<div class="product-grid">
+
+    <div class="product">
+
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=80">
+            <span class="tag">Bestseller</span>
+        </div>
+
+        <div class="product-info">
+            <h3>Classic Chocolate</h3>
+            <p>Rich chocolate sponge with silky chocolate frosting.</p>
+
+            <div class="product-bottom">
+                <span class="price">₹799</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="product">
+
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1586985289688-ca3cf47d3e6e?auto=format&fit=crop&w=700&q=80">
+            <span class="tag">Popular</span>
+        </div>
+
+        <div class="product-info">
+            <h3>Strawberry Dream</h3>
+            <p>Soft vanilla cake layered with fresh strawberry cream.</p>
+
+            <div class="product-bottom">
+                <span class="price">₹899</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="product">
+
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=700&q=80">
+            <span class="tag">New</span>
+        </div>
+
+        <div class="product-info">
+            <h3>Vanilla Berry</h3>
+            <p>Classic vanilla cake topped with berries and cream.</p>
+
+            <div class="product-bottom">
+                <span class="price">₹849</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="product">
+
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1602351447937-745cb720612f?auto=format&fit=crop&w=700&q=80">
+        </div>
+
+        <div class="product-info">
+            <h3>Red Velvet</h3>
+            <p>Velvety red sponge with luxurious cream cheese frosting.</p>
+
+            <div class="product-bottom">
+                <span class="price">₹999</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="product">
+
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1542826438-bd32f43d626f?auto=format&fit=crop&w=700&q=80">
+        </div>
+
+        <div class="product-info">
+            <h3>Caramel Crunch</h3>
+            <p>Buttery caramel cake with crunchy caramel toppings.</p>
+
+            <div class="product-bottom">
+                <span class="price">₹949</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="product">
+
+        <div class="product-image">
+            <img src="https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=700&q=80">
+        </div>
+
+        <div class="product-info">
+            <h3>Berry Cheesecake</h3>
+            <p>Creamy cheesecake finished with fresh mixed berries.</p>
+
+            <div class="product-bottom">
+                <span class="price">₹1,099</span>
+                <button class="add-btn" onclick="addToCart()">+</button>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- OFFER -->
+
+<section class="offer">
+
+<div class="container offer-grid">
+
+    <div>
+        <div class="eyebrow">Weekend special</div>
+
+        <h2>Make your weekend a little sweeter.</h2>
+
+        <p>
+            Get 15% OFF on selected celebration cakes.
+            Perfect for birthdays, anniversaries and special moments.
+        </p>
+
+        <a href="#contact" class="btn">Order Your Cake</a>
+    </div>
+
+    <div class="offer-image">
+        <img src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80">
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- ABOUT -->
+
+<section class="about" id="about">
+
+<div class="container about-grid">
+
+    <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1519869325930-281384150729?auto=format&fit=crop&w=800&q=85">
+    </div>
+
+    <div class="about-content">
+
+        <div class="eyebrow">Our story</div>
+
+        <h2>Baked with passion. Served with love.</h2>
+
+        <p>
+            At Sweet Crumbs, we believe every celebration deserves
+            something special. Our cakes are handcrafted daily using
+            carefully selected ingredients.
+        </p>
+
+        <p>
+            From classic flavors to custom celebration cakes,
+            our goal is simple — make every bite memorable.
+        </p>
+
+        <div class="features">
+
+            <div class="feature">
+                <div class="feature-icon">✓</div>
+                Freshly Baked
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">♥</div>
+                Premium Ingredients
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">★</div>
+                Custom Designs
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                Fast Delivery
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- REVIEWS -->
+
+<section class="testimonials" id="reviews">
+
+<div class="container">
+
+<div class="section-heading">
+    <div class="eyebrow">Sweet words</div>
+    <h2>Loved by our customers</h2>
+</div>
+
+<div class="review-grid">
+
+    <div class="review">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+            “The chocolate cake was absolutely delicious.
+            It looked beautiful and tasted even better!”
+        </p>
+
+        <div class="reviewer">
+            <div class="avatar">A</div>
+            <div>
+                <strong>Ananya</strong>
+                <small>Happy Customer</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="review">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+            “I ordered a custom birthday cake and the design
+            was exactly what I imagined. Highly recommended.”
+        </p>
+
+        <div class="reviewer">
+            <div class="avatar">R</div>
+            <div>
+                <strong>Rahul</strong>
+                <small>Happy Customer</small>
+            </div>
+        </div>
+
+    </div>
+
+
+    <div class="review">
+
+        <div class="stars">★★★★★</div>
+
+        <p>
+            “Fresh, beautiful and super tasty. The strawberry
+            cake has become our family's favorite!”
+        </p>
+
+        <div class="reviewer">
+            <div class="avatar">M</div>
+            <div>
+                <strong>Meera</strong>
+                <small>Happy Customer</small>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CONTACT -->
+
+<section class="contact" id="contact">
+
+<div class="container">
+
+<div class="contact-box">
+
+    <div>
+
+        <div class="eyebrow">Let's make it special</div>
+
+        <h2>Order your dream cake.</h2>
+
+        <p>
+            Have a special design in mind? Tell us what you're
+            celebrating and we'll create something delicious.
+        </p>
+
+        <div class="contact-details">
+
+            <div class="contact-item">
+                <div class="contact-icon">📍</div>
+                Kochi, Kerala
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">📞</div>
+                +91 98765 43210
+            </div>
+
+            <div class="contact-item">
+                <div class="contact-icon">✉</div>
+                hello@sweetcrumbs.in
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <form onsubmit="submitForm(event)">
+
+        <input type="text" placeholder="Your Name" required>
+
+        <input type="tel" placeholder="Phone Number" required>
+
+        <select required>
+            <option value="">Select Cake Type</option>
+            <option>Birthday Cake</option>
+            <option>Chocolate Cake</option>
+            <option>Wedding Cake</option>
+            <option>Custom Cake</option>
+        </select>
+
+        <textarea placeholder="Tell us about your cake..." required></textarea>
+
+        <button class="btn btn-primary" type="submit">
+            Send Order Request →
+        </button>
+
+    </form>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container">
+
+<div class="footer-grid">
+
+    <div>
+        <div class="footer-logo">Sweet<span>Crumbs</span></div>
+
+        <p>
+            Handcrafted cakes and desserts made to make
+            your special moments sweeter.
+        </p>
+    </div>
+
+    <div>
+        <h4>Explore</h4>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#cakes">Our Cakes</a>
+            <a href="#about">About Us</a>
+            <a href="#reviews">Reviews</a>
+        </div>
+    </div>
+
+    <div>
+        <h4>Categories</h4>
+
+        <div class="footer-links">
+            <a href="#cakes">Birthday Cakes</a>
+            <a href="#cakes">Chocolate Cakes</a>
+            <a href="#cakes">Cupcakes</a>
+            <a href="#cakes">Custom Cakes</a>
+        </div>
+    </div>
+
+    <div>
+        <h4>Follow Us</h4>
+
+        <div class="footer-links">
+            <a href="#">Instagram</a>
+            <a href="#">Facebook</a>
+            <a href="#">WhatsApp</a>
+        </div>
+    </div>
+
+</div>
+
+<div class="copyright">
+    © 2026 Sweet Crumbs. All rights reserved.
+</div>
+
+</div>
+
+</footer>
+
+
+<!-- CART -->
+
+<div class="cart">
+    🛒
+    <span class="cart-count" id="cartCount">0</span>
+</div>
+
+
+<script>
+
+let cartCount = 0;
+
+function addToCart(){
+
+    cartCount++;
+
+    document.getElementById("cartCount").textContent = cartCount;
+
+}
+
+function toggleMenu(){
+
+    document.getElementById("navLinks").classList.toggle("active");
+
+}
+
+function submitForm(event){
+
+    event.preventDefault();
+
+    alert("Thank you! Your cake order request has been received. We will contact you shortly.");
+
+    event.target.reset();
+
+}
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+    link.addEventListener("click", () => {
+
+        document.getElementById("navLinks").classList.remove("active");
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
